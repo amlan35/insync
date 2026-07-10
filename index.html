@@ -143,10 +143,54 @@
   .steer{font-size:14px;line-height:1.9;}
   .divider{height:1px;background:#2a3a31;margin:30px 0 20px;}
 
+  /* URGENT ANNOUNCE (in hero) */
+  .announce{
+    display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:rgba(201,162,75,.18);border:1px solid rgba(201,162,75,.55);
+    padding:10px 18px;border-radius:40px;margin-bottom:26px;
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;
+  }
+  .announce-eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;}
+  .announce-when{color:#fff;font-weight:600;letter-spacing:.3px;}
+  .announce-jump{color:#f6efdf;text-decoration:underline;text-underline-offset:3px;}
+  .announce-jump:hover{color:#fff;}
+
+  /* NAV HIGHLIGHT PILL */
+  .nav-highlight{
+    display:inline-flex;align-items:center;gap:6px;
+    color:var(--moss-dark)!important;font-weight:700;
+    background:rgba(201,162,75,.15);border:1px solid rgba(201,162,75,.5);
+    padding:6px 12px;border-radius:20px;margin-left:22px;font-size:13.5px;
+  }
+  .nav-highlight:hover{background:rgba(201,162,75,.28);}
+  .nav-highlight .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(201,162,75,.25);}
+
+  /* MEETING */
+  #meeting .section-head{margin-bottom:28px;}
+  .meeting-grid{display:grid;grid-template-columns:minmax(240px,1fr) 1.4fr;gap:44px;align-items:start;}
+  .meeting-when{
+    background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--accent);
+    border-radius:0 12px 12px 0;padding:24px 26px;
+  }
+  .meeting-date{font-family:'Helvetica Neue',Arial,sans-serif;font-size:22px;color:var(--moss-dark);font-weight:700;margin:6px 0 4px;line-height:1.25;}
+  .meeting-time{font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;color:var(--moss);font-weight:600;letter-spacing:.5px;}
+  .meeting-note{font-size:15.5px;color:#3c4a42;margin:14px 0 20px;}
+  .agenda{list-style:none;padding:0;margin:0;border-left:3px solid var(--accent);}
+  .agenda li{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:14px 0 14px 20px;border-bottom:1px dashed var(--line);}
+  .agenda li:last-child{border-bottom:0;}
+  .agenda .time{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;padding-top:4px;}
+  .agenda strong{display:block;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;color:var(--ink);font-size:15.5px;letter-spacing:.2px;}
+  .agenda .sub{display:block;font-size:14px;color:#4b584f;margin-top:4px;font-style:italic;}
+
+  @media (max-width:760px){
+    .meeting-grid{grid-template-columns:1fr;gap:28px;}
+  }
   @media (max-width:640px){
     nav a{margin-left:16px;font-size:13px;}
     .brand small{display:none;}
     section{padding:56px 0;}
+    .nav-highlight{margin-left:10px;padding:5px 10px;font-size:12px;}
+    .agenda li{grid-template-columns:64px 1fr;gap:12px;}
   }
 </style>
 </head>
@@ -164,6 +208,7 @@
         <a href="#focus">Focus</a>
         <a href="#how">How It Works</a>
         <a href="#join">Join</a>
+        <a class="nav-highlight" href="#meeting"><span class="dot"></span>Aug 20 Meeting</a>
       </nav>
     </div>
   </div>
@@ -172,6 +217,11 @@
 <!-- HERO -->
 <div class="hero" id="top">
   <div class="wrap">
+    <div class="announce">
+      <span class="announce-eyebrow">📅 First Meeting</span>
+      <span class="announce-when">Aug 20, 2026 · 12:00 PM EDT</span>
+      <a class="announce-jump" href="#meeting">See agenda ↓</a>
+    </div>
     <h1>A community of practice for sustainable infrastructure.</h1>
     <p class="lede">InSyNC is a neutral, technically grounded forum connecting industry, academia, and agencies — keeping momentum on embodied carbon and life-cycle thinking moving.</p>
     <div class="cta-row">
@@ -180,6 +230,34 @@
     </div>
   </div>
 </div>
+
+<!-- MEETING -->
+<section id="meeting" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Save the Date</span>
+      <h2>Our first group meeting</h2>
+      <p>This is our first group meeting — please join us and invite others.</p>
+    </div>
+    <div class="meeting-grid">
+      <div class="meeting-when">
+        <span class="kicker">When</span>
+        <p class="meeting-date">Thursday<br>August 20, 2026</p>
+        <p class="meeting-time">12:00 PM EDT · Virtual · ~90 min</p>
+        <p class="meeting-note">Open to anyone working on sustainable infrastructure. Please forward to colleagues who should be in the conversation.</p>
+        <a class="btn btn-primary" href="mailto:InfrastructureSustainability4@gmail.com?subject=RSVP%20-%20InSyNC%20Aug%2020%20Meeting&amp;body=I%27d%20like%20to%20join%20the%20Aug%2020%20meeting.%20Please%20send%20the%20invite.">RSVP / Get the invite</a>
+      </div>
+      <ol class="agenda" aria-label="Proposed agenda">
+        <li><span class="time">5 min</span><div><strong>Welcome &amp; antitrust acknowledgment</strong></div></li>
+        <li><span class="time">15 min</span><div><strong>Group purpose &amp; scope</strong><span class="sub">For all members</span></div></li>
+        <li><span class="time">45 min</span><div><strong>State DOT presentation + stakeholder discussion</strong><span class="sub">Colorado DOT · Hailey Goodale</span></div></li>
+        <li><span class="time">15 min</span><div><strong>Future-directions rapid fire</strong><span class="sub">60-second pitches for work products or future topics</span></div></li>
+        <li><span class="time">5 min</span><div><strong>InSyNC website overview</strong></div></li>
+        <li><span class="time">5 min</span><div><strong>In-person events</strong><span class="sub">ACLCA &amp; RoadLCA meet-ups · InSyNC Summit planning</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <!-- ABOUT -->
 <section id="about">
