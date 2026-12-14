@@ -194,6 +194,11 @@
   .doclinks a:hover{color:var(--moss);border-bottom-color:var(--moss);}
   .references-block{margin-top:30px;padding:22px 24px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;}
   .references-block .kicker{display:block;margin-bottom:10px;}
+  .doclinks li.placeholder{color:#7a8779;font-style:italic;}
+  .doclinks li.placeholder::before{content:"⌛ ";font-style:normal;opacity:.7;}
+  .next-up-note{background:rgba(201,162,75,.10);border:1px solid rgba(201,162,75,.4);border-radius:10px;padding:14px 18px;margin-bottom:24px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:14.5px;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;}
+  .next-up-note .label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;}
+  .next-up-note .tentative{color:#7a8779;font-style:italic;font-size:13px;}
 
   @media (max-width:760px){
     .meeting-grid{grid-template-columns:1fr;gap:28px;}
@@ -279,6 +284,11 @@
       <h2>What we've talked about</h2>
       <p>Notes and slide decks from each meeting.</p>
     </div>
+    <div class="next-up-note">
+      <span class="label">📅 Coming up</span>
+      <span>Thursday, Feb 25, 2027 · 2:00 PM ET · Virtual</span>
+      <span class="tentative">(tentative — date not confirmed)</span>
+    </div>
     <div class="meetings-list">
       <article class="meeting-card">
         <div class="meeting-date-chip">Nov 5, 2026 · Virtual</div>
@@ -309,6 +319,7 @@
       <ul class="doclinks">
         <li><a href="docs/insync-overview.pdf" target="_blank" rel="noopener">InSyNC Overview (PDF)</a></li>
         <li><a href="docs/antitrust-statement.pdf" target="_blank" rel="noopener">Antitrust Statement (PDF)</a></li>
+        <li class="placeholder">Member accomplishments report (coming soon)</li>
       </ul>
     </div>
   </div>
@@ -393,7 +404,7 @@
       <h2>Just enough to stay in sync</h2>
     </div>
     <div class="cadence">
-      <div class="beat"><div class="big">5–6×</div><div class="lbl">Virtual meetings per year</div></div>
+      <div class="beat"><div class="big">2–3×</div><div class="lbl">Virtual meetings per year</div></div>
       <div class="beat"><div class="big">1×</div><div class="lbl">In-person, co-located with an industry event</div></div>
       <div class="beat"><div class="big">Monthly</div><div class="lbl">Core steering group calls</div></div>
       <div class="beat"><div class="big">Ongoing</div><div class="lbl">Async sharing &amp; working groups</div></div>
@@ -440,10 +451,12 @@
       <div class="steer">
         <strong style="color:#fff;">Steering Committee</strong><br>
         Alison Kinn Bennett · Building Transparency<br>
+        Amlan Mukherjee · NAPA<br>
         Heather Dylla · Independent<br>
         Joseph Shacat · ERG<br>
         Kyle Brashear · NSSGA<br>
-        Peter Bacas · ERG
+        Peter Bacas · ERG<br>
+        Tiffany Reed-Villarreal · NRMCA
       </div>
     </div>
     <div class="divider"></div>
