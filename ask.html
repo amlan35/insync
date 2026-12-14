@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask anything about pavement LCA — InSyNC</title>
+<meta name="description" content="Hey NAPA is a free question-and-answer tool trained on FHWA pavement LCA guidance, EPDs and PCRs, state DOT Buy Clean specs, and NAPA sustainability publications. A free NAPA account is all you need.">
+<style>
+  :root{
+    --ink:#16261f;
+    --moss:#2f6b4f;
+    --moss-dark:#1f4d38;
+    --sage:#7faa8c;
+    --sand:#f4f1e9;
+    --paper:#fbfaf6;
+    --line:#dfe3d8;
+    --accent:#c9a24b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Georgia','Times New Roman',serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  h1,h2,h3,nav,.eyebrow,.btn,.tag{font-family:'Helvetica Neue',Arial,sans-serif;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(251,250,246,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.5px;color:var(--moss-dark);text-decoration:none;}
+  .brand .mark{
+    width:34px;height:34px;border-radius:50%;
+    background:conic-gradient(from 210deg,var(--moss),var(--sage),var(--accent),var(--moss));
+    display:inline-block;box-shadow:inset 0 0 0 4px var(--paper);
+  }
+  .brand small{display:block;font-weight:400;font-size:11px;letter-spacing:1px;color:var(--sage);text-transform:uppercase;}
+  nav a{margin-left:26px;text-decoration:none;color:var(--ink);font-size:14px;letter-spacing:.3px;}
+  nav a:hover{color:var(--moss);}
+  nav a.current{color:var(--moss-dark);font-weight:700;}
+  .nav-links{display:flex;align-items:center;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--moss-dark),var(--moss) 60%,var(--sage));
+    color:#fff;overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 80% 20%,rgba(201,162,75,.35),transparent 45%),
+               radial-gradient(circle at 10% 90%,rgba(255,255,255,.12),transparent 40%);
+  }
+  .hero .wrap{position:relative;z-index:1;padding:96px 28px 88px;}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+    color:#e9efe6;border:1px solid rgba(255,255,255,.4);
+    padding:6px 14px;border-radius:40px;margin-bottom:26px;
+  }
+  .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:700;max-width:18ch;}
+  .hero .lede{font-size:clamp(17px,2vw,21px);margin-top:22px;max-width:62ch;color:#eef3ec;}
+  .cta-row{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    display:inline-block;padding:13px 26px;border-radius:6px;font-size:15px;
+    text-decoration:none;font-weight:600;letter-spacing:.3px;transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--accent);color:#1a1407;box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);}
+  .free-note{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13.5px;color:#d7e3d6;margin-left:4px;}
+
+  /* SECTIONS */
+  section{padding:78px 0;}
+  .section-head{max-width:62ch;margin-bottom:40px;}
+  .section-head .kicker{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--moss);font-weight:700;}
+  .section-head h2{font-size:clamp(26px,3.4vw,38px);margin-top:12px;color:var(--ink);line-height:1.15;}
+  .section-head p{margin-top:16px;font-size:18px;color:#3c4a42;}
+
+  .alt{background:var(--sand);}
+
+  /* GRID CARDS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:28px 26px;transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(31,77,56,.10);}
+  .card .num{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:1px;}
+  .card h3{font-size:18px;margin:10px 0 10px;color:var(--moss-dark);}
+  .card p{font-size:15px;color:#46544b;}
+  .card ul{list-style:disc;padding-left:18px;margin-top:8px;font-size:14px;color:#4b584f;}
+  .card ul li{margin:4px 0;line-height:1.5;}
+
+  /* EXAMPLE QUESTIONS */
+  .examples-list{list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:72ch;}
+  .examples-list li{background:var(--paper);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 20px 16px 18px;font-style:italic;color:var(--moss-dark);font-size:15.5px;line-height:1.5;}
+  .examples-list li::before{content:"❝";color:var(--accent);font-style:normal;margin-right:8px;font-size:18px;font-weight:700;vertical-align:-2px;}
+
+  /* ABOUT HEY NAPA BAND */
+  .about-heynapa{display:grid;grid-template-columns:1.1fr 1fr;gap:38px;align-items:center;}
+  .about-heynapa .text h2{font-size:clamp(24px,3vw,32px);color:var(--ink);line-height:1.2;}
+  .about-heynapa .text p{margin-top:14px;font-size:16px;color:#3c4a42;}
+  .about-heynapa .text p + p{margin-top:12px;}
+  .heynapa-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px 30px;box-shadow:0 14px 34px rgba(31,77,56,.08);}
+  .heynapa-card .label{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--moss);font-weight:700;}
+  .heynapa-card .fake-q{margin-top:14px;font-style:italic;color:var(--moss-dark);font-size:15.5px;border-left:3px solid var(--accent);padding-left:14px;}
+  .heynapa-card .fake-a{margin-top:16px;font-size:14.5px;color:#3c4a42;background:var(--sand);border-radius:10px;padding:14px 16px;line-height:1.55;}
+  .heynapa-card .fake-a strong{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;color:var(--moss-dark);}
+  .heynapa-card .brand-row{margin-top:18px;display:flex;align-items:center;gap:10px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:#4b584f;}
+  .heynapa-card .brand-row .dot{width:9px;height:9px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 3px rgba(47,107,79,.25);}
+
+  /* FOOTER CTA band */
+  .ask-join{
+    background:linear-gradient(155deg,var(--moss-dark),var(--moss));
+    color:#fff;border-radius:18px;padding:48px 44px;text-align:center;
+    box-shadow:0 20px 50px rgba(31,77,56,.22);
+  }
+  .ask-join h2{font-size:clamp(24px,3vw,32px);}
+  .ask-join p{max-width:54ch;margin:14px auto 28px;color:#eef3ec;font-size:17px;}
+  .ask-join .cta-row{justify-content:center;}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#cdd6cf;padding:48px 0 40px;font-family:'Helvetica Neue',Arial,sans-serif;}
+  footer .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;}
+  footer .brand{color:#fff;}
+  footer small{color:#8c998f;}
+  footer a{color:#cdd6cf;text-decoration:none;}
+  footer a:hover{color:#fff;}
+  .steer{font-size:14px;line-height:1.9;}
+  .divider{height:1px;background:#2a3a31;margin:30px 0 20px;}
+
+  @media (max-width:760px){
+    .about-heynapa{grid-template-columns:1fr;gap:28px;}
+  }
+  @media (max-width:640px){
+    nav a{margin-left:16px;font-size:13px;}
+    .brand small{display:none;}
+    section{padding:56px 0;}
+    .free-note{display:block;margin-left:0;margin-top:6px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <span class="mark"></span>
+      <span>InSyNC<small>Infrastructure Sustainability Network Collaborative</small></span>
+    </a>
+    <div class="nav-links">
+      <nav>
+        <a href="/#about">About</a>
+        <a href="/#focus">Focus</a>
+        <a href="/#how">How It Works</a>
+        <a href="/ask" class="current">Ask</a>
+        <a href="/#meetings">Meetings</a>
+        <a href="/#join">Join</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Powered by Hey NAPA</span>
+    <h1>Ask anything about pavement LCA.</h1>
+    <p class="lede">Hey NAPA is a free Q&amp;A tool trained on FHWA pavement LCA guidance, state DOT Buy Clean specs, EPDs, PCRs, and NAPA sustainability publications. A free NAPA account is all you need.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://intelligence.asphaltpavement.org/ask" target="_blank" rel="noopener">Open Hey NAPA →</a>
+      <span class="free-note">Free · Opens in a new tab · Sign-in or sign-up on NAPA</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT IT KNOWS -->
+<section id="corpus">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">What it knows</span>
+      <h2>Documents Hey NAPA can answer from</h2>
+      <p>A working snapshot of what's in the corpus today. It grows over time as new guidance, standards and state programs land.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>FHWA Pavement LCA Guidance</h3>
+        <p>Federal guidance on pavement life-cycle assessment and the LCA Pave tool.</p>
+        <ul>
+          <li>FHWA Reference Document on Pavement LCA</li>
+          <li>LCA Pave tool &amp; user guide</li>
+          <li>FHWA Sustainable Pavements Program publications</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>EPDs &amp; PCRs</h3>
+        <p>The documents that govern how asphalt EPDs are produced, verified and read.</p>
+        <ul>
+          <li>Asphalt Mixture PCR (current &amp; in-revision)</li>
+          <li>NAPA Industry-Wide EPD for Asphalt Mixtures</li>
+          <li>Emerald Eco-Label methodology notes</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>State DOT Buy Clean</h3>
+        <p>How states are implementing GWP limits and EPD requirements for asphalt.</p>
+        <ul>
+          <li>Colorado DOT Buy Clean specifications</li>
+          <li>Minnesota DOT Buy Clean rollout materials</li>
+          <li>Other state programs (CA, OR, WA, NY and more as they publish)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>NAPA Sustainability Publications</h3>
+        <p>NAPA's own body of work on embodied carbon and sustainable practice.</p>
+        <ul>
+          <li>Special Reports on embodied carbon &amp; sustainability</li>
+          <li>Quality Improvement Program (QIP) series</li>
+          <li>Sustainability Leadership Forum papers</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">05</div>
+        <h3>LCA Methodology &amp; Data</h3>
+        <p>The underlying data and methods that make an asphalt LCA defensible.</p>
+        <ul>
+          <li>USLCI inventory notes</li>
+          <li>TRACI 2.2 impact assessment factors</li>
+          <li>AR6 global warming potentials &amp; allocation methods</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">06</div>
+        <h3>Reclaimed &amp; Recycled Materials</h3>
+        <p>How recycled content is handled in asphalt LCA and EPD reporting.</p>
+        <ul>
+          <li>RAP in pavement LCA</li>
+          <li>ARMA Recycled Asphalt Shingles (RAS) LCI</li>
+          <li>Recycled aggregate allocation approaches</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLE QUESTIONS -->
+<section id="examples" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Try asking</span>
+      <h2>Example questions</h2>
+      <p>Not sure where to start? Here are a few real questions InSyNC members and guests have put to Hey NAPA.</p>
+    </div>
+    <ul class="examples-list">
+      <li>How does FHWA's LCA Pave treat RAP in an asphalt mixture, and what's its allocation method?</li>
+      <li>What's the difference between TRACI 2.2 and AR6 GWP factors for asphalt?</li>
+      <li>Which state DOTs require EPDs for asphalt pavements, and what GWP limits apply?</li>
+      <li>What are the cradle-to-gate inputs required for an EPD under the current Asphalt Mixture PCR?</li>
+      <li>How should allocation be handled between asphalt binder and virgin aggregate in an LCA?</li>
+      <li>What's FHWA's recommended approach when comparing asphalt and concrete pavement LCAs?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ABOUT HEY NAPA -->
+<section id="about-heynapa">
+  <div class="wrap">
+    <div class="about-heynapa">
+      <div class="text">
+        <span class="section-head" style="display:inline-block;margin:0 0 14px;"><span class="kicker" style="display:block;margin-bottom:6px;">About Hey NAPA</span></span>
+        <h2>A tool built for the asphalt-and-pavement community.</h2>
+        <p>Hey NAPA is a Q&amp;A assistant maintained by the National Asphalt Pavement Association. It's grounded in real documents — FHWA guidance, state DOT specifications, NAPA publications — and cites what it draws from.</p>
+        <p>A free NAPA account is open to anyone — you don't need to be a NAPA member or work for a member company. If you don't have an account, the sign-in page will let you create one.</p>
+      </div>
+      <div class="heynapa-card" aria-hidden="true">
+        <span class="label">Hey NAPA</span>
+        <div class="fake-q">How does LCA Pave handle RAP?</div>
+        <div class="fake-a"><strong>LCA Pave</strong> treats reclaimed asphalt pavement (RAP) as a secondary material that enters the system burden-free at the point of reclamation…
+          <br><br>
+          <em style="color:#7a8779;font-size:13px;">Sample answer — ask Hey NAPA for the real one.</em>
+        </div>
+        <div class="brand-row"><span class="dot"></span>Powered by NAPA Intelligence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="alt" id="go">
+  <div class="wrap">
+    <div class="ask-join">
+      <h2>Go ask Hey NAPA.</h2>
+      <p>If the answer lives in a pavement LCA document, Hey NAPA can probably find it — and cite it.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://intelligence.asphaltpavement.org/ask" target="_blank" rel="noopener">Open Hey NAPA →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/" style="display:inline-flex;align-items:center;gap:12px;">
+          <span class="mark"></span>
+          <span style="font-weight:700;letter-spacing:.5px;">InSyNC</span>
+        </a>
+        <p style="max-width:34ch;margin-top:14px;font-size:14px;">Infrastructure Sustainability Network Collaborative — a cross-sector community of practice.</p>
+      </div>
+      <div class="steer">
+        <strong style="color:#fff;">Steering Committee</strong><br>
+        Alison Kinn Bennett · Building Transparency<br>
+        Amlan Mukherjee · NAPA<br>
+        Heather Dylla · Independent<br>
+        Joseph Shacat · ERG<br>
+        Kyle Brashear · NSSGA<br>
+        Peter Bacas · ERG<br>
+        Tiffany Reed-Villarreal · NRMCA
+      </div>
+    </div>
+    <div class="divider"></div>
+    <small>© 2026 Infrastructure Sustainability Network Collaborative (InSyNC). An independent, ad hoc collaborative. Hey NAPA is operated by the <a href="https://asphaltpavement.org" target="_blank" rel="noopener">National Asphalt Pavement Association</a>.</small>
+  </div>
+</footer>
+
+</body>
+</html>
