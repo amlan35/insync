@@ -182,6 +182,19 @@
   .agenda strong{display:block;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;color:var(--ink);font-size:15.5px;letter-spacing:.2px;}
   .agenda .sub{display:block;font-size:14px;color:#4b584f;margin-top:4px;font-style:italic;}
 
+  /* PAST MEETINGS */
+  .meetings-list{display:grid;gap:22px;}
+  .meeting-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px 28px;}
+  .meeting-date-chip{display:inline-block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.4);padding:5px 12px;border-radius:30px;margin-bottom:14px;}
+  .meeting-card h3{font-size:18px;color:var(--moss-dark);margin-bottom:10px;}
+  .meeting-card p{font-size:15.5px;color:#3c4a42;margin-bottom:16px;}
+  .doclinks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 16px;}
+  .doclinks li{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;}
+  .doclinks a{color:var(--moss-dark);text-decoration:none;border-bottom:1px solid rgba(47,107,79,.3);padding-bottom:1px;}
+  .doclinks a:hover{color:var(--moss);border-bottom-color:var(--moss);}
+  .references-block{margin-top:30px;padding:22px 24px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;}
+  .references-block .kicker{display:block;margin-bottom:10px;}
+
   @media (max-width:760px){
     .meeting-grid{grid-template-columns:1fr;gap:28px;}
   }
@@ -207,8 +220,9 @@
         <a href="#about">About</a>
         <a href="#focus">Focus</a>
         <a href="#how">How It Works</a>
+        <a href="#meetings">Meetings</a>
         <a href="#join">Join</a>
-        <a class="nav-highlight" href="#meeting"><span class="dot"></span>Aug 20 Meeting</a>
+        <a class="nav-highlight" href="#meeting"><span class="dot"></span>Jan 10 Summit</a>
       </nav>
     </div>
   </div>
@@ -218,9 +232,9 @@
 <div class="hero" id="top">
   <div class="wrap">
     <div class="announce">
-      <span class="announce-eyebrow">📅 First Meeting</span>
-      <span class="announce-when">Aug 20, 2026 · 12:00 PM EDT</span>
-      <a class="announce-jump" href="#meeting">See agenda ↓</a>
+      <span class="announce-eyebrow">📍 In-Person Summit</span>
+      <span class="announce-when">Jan 10, 2027 · Washington, D.C.</span>
+      <a class="announce-jump" href="#meeting">See details ↓</a>
     </div>
     <h1>A community of practice for sustainable infrastructure.</h1>
     <p class="lede">InSyNC is a neutral, technically grounded forum connecting industry, academia, and agencies — keeping momentum on embodied carbon and life-cycle thinking moving.</p>
@@ -231,30 +245,71 @@
   </div>
 </div>
 
-<!-- MEETING -->
+<!-- SUMMIT -->
 <section id="meeting" class="alt">
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Save the Date</span>
-      <h2>Our first group meeting</h2>
-      <p>This is our first group meeting — please join us and invite others.</p>
+      <h2>InSyNC in-person summit</h2>
+      <p>Our annual in-person meeting, held on the Sunday of TRB week.</p>
     </div>
     <div class="meeting-grid">
       <div class="meeting-when">
         <span class="kicker">When</span>
-        <p class="meeting-date">Thursday<br>August 20, 2026</p>
-        <p class="meeting-time">12:00 PM EDT · Virtual · ~90 min</p>
-        <p class="meeting-note">Open to anyone working on sustainable infrastructure. Please forward to colleagues who should be in the conversation.</p>
-        <a class="btn btn-primary" href="mailto:InfrastructureSustainability4@gmail.com?subject=RSVP%20-%20InSyNC%20Aug%2020%20Meeting&amp;body=I%27d%20like%20to%20join%20the%20Aug%2020%20meeting.%20Please%20send%20the%20invite.">RSVP / Get the invite</a>
+        <p class="meeting-date">Sunday<br>January 10, 2027</p>
+        <p class="meeting-time">11:00 AM – 2:30 PM ET · Washington, D.C. · In person</p>
+        <p class="meeting-note">Space is limited and attendance is by invitation, so every attendee must be on the list in advance. To request an invitation, contact us.</p>
+        <a class="btn btn-primary" href="mailto:InfrastructureSustainability4@gmail.com?subject=Invitation%20request%20-%20InSyNC%20Jan%2010%20Summit&amp;body=I%27d%20like%20to%20request%20an%20invitation%20to%20the%20January%2010%20InSyNC%20summit.%0A%0AName%3A%0AOrganization%3A%0A">Request an invitation</a>
       </div>
-      <ol class="agenda" aria-label="Proposed agenda">
-        <li><span class="time">5 min</span><div><strong>Welcome &amp; antitrust acknowledgment</strong></div></li>
-        <li><span class="time">15 min</span><div><strong>Group purpose &amp; scope</strong><span class="sub">For all members</span></div></li>
-        <li><span class="time">45 min</span><div><strong>State DOT presentation + stakeholder discussion</strong><span class="sub">Colorado DOT · Hailey Goodale</span></div></li>
-        <li><span class="time">15 min</span><div><strong>Future-directions rapid fire</strong><span class="sub">60-second pitches for work products or future topics</span></div></li>
-        <li><span class="time">5 min</span><div><strong>InSyNC website overview</strong></div></li>
-        <li><span class="time">5 min</span><div><strong>In-person events</strong><span class="sub">ACLCA &amp; RoadLCA meet-ups · InSyNC Summit planning</span></div></li>
+      <ol class="agenda" aria-label="Draft agenda">
+        <li><span class="time">Draft</span><div><strong>Overview of the member accomplishments report</strong></div></li>
+        <li><span class="time">Draft</span><div><strong>Industry updates</strong><span class="sub">Aggregates · Asphalt · Concrete · Steel</span></div></li>
+        <li><span class="time">Draft</span><div><strong>2027 priorities &amp; goals</strong><span class="sub">Meeting cadence · Topics for collaboration &amp; work products · Working groups</span></div></li>
+        <li><span class="time">Draft</span><div><strong>Technical discussion</strong><span class="sub">FHWA benchmarking guidance</span></div></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PAST MEETINGS -->
+<section id="meetings">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Past Meetings</span>
+      <h2>What we've talked about</h2>
+      <p>Notes and slide decks from each meeting.</p>
+    </div>
+    <div class="meetings-list">
+      <article class="meeting-card">
+        <div class="meeting-date-chip">Nov 5, 2026 · Virtual</div>
+        <h3>Buy Clean in the Upper Midwest &amp; pavement LCA pathways</h3>
+        <p>Minnesota DOT presented its Buy Clean implementation — EPD collection ahead of the January 2028 GWP-limit deadline. ASCE's Infrastructure 2050 initiative introduced its Pavements Working Group and a planned pavement LCA schema.</p>
+        <ul class="doclinks">
+          <li><a href="docs/2026-11-05-notes.pdf" target="_blank" rel="noopener">Meeting notes (PDF)</a></li>
+          <li><a href="docs/2026-11-05-agenda.pdf" target="_blank" rel="noopener">Agenda (PDF)</a></li>
+          <li><a href="docs/2026-11-05-slides-insync.pdf" target="_blank" rel="noopener">InSyNC slides (PDF)</a></li>
+          <li><a href="docs/2026-11-05-slides-mndot-buy-clean.pdf" target="_blank" rel="noopener">MnDOT Buy Clean slides (PDF)</a></li>
+          <li><a href="docs/2026-11-05-slides-asce-infra2050.pdf" target="_blank" rel="noopener">Infrastructure 2050 slides (PDF)</a></li>
+        </ul>
+      </article>
+      <article class="meeting-card">
+        <div class="meeting-date-chip">Aug 20, 2026 · Virtual · First group meeting</div>
+        <h3>Colorado DOT Buy Clean + future directions</h3>
+        <p>Colorado DOT presented its Buy Clean program — EPDs required since 2022, GWP limits set in 2025 — and lessons learned. Participants pitched future topics and work products.</p>
+        <ul class="doclinks">
+          <li><a href="docs/2026-08-20-notes.pdf" target="_blank" rel="noopener">Meeting notes (PDF)</a></li>
+          <li><a href="docs/2026-08-20-agenda.pdf" target="_blank" rel="noopener">Agenda (PDF)</a></li>
+          <li><a href="docs/2026-08-20-slides-insync.pdf" target="_blank" rel="noopener">InSyNC slides (PDF)</a></li>
+          <li><a href="docs/2026-08-20-slides-cdot-buy-clean.pdf" target="_blank" rel="noopener">Colorado DOT Buy Clean slides (PDF)</a></li>
+        </ul>
+      </article>
+    </div>
+    <div class="references-block">
+      <span class="kicker">References</span>
+      <ul class="doclinks">
+        <li><a href="docs/insync-overview.pdf" target="_blank" rel="noopener">InSyNC Overview (PDF)</a></li>
+        <li><a href="docs/antitrust-statement.pdf" target="_blank" rel="noopener">Antitrust Statement (PDF)</a></li>
+      </ul>
     </div>
   </div>
 </section>
